@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio aislado para probar fichas de producto de Perla Vintage.">
+    <title>Product Testing Lab | Perla Vintage</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --background: #FAF7F2;
+            --text: #221C15;
+            --muted: #756456;
+            --accent: #80593F;
+            --card: #F3EDE3;
+            --divider: rgba(34, 28, 21, 0.16);
+            font-family: Arial, sans-serif;
+            color: var(--text);
+            background: var(--background);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: clamp(1.25rem, 4vw, 3rem);
+            background: var(--background);
+        }
+
+        h1,
+        h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-weight: 400;
+        }
+
+        header {
+            margin-bottom: 1.5rem;
+        }
+
+        .eyebrow {
+            margin: 0 0 0.5rem;
+            color: var(--muted);
+            font-size: 0.7rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2rem, 5vw, 3rem);
+        }
+
+        .test-warning {
+            margin: 1.25rem 0;
+            padding: 1rem 1.1rem;
+            border: 1px solid var(--accent);
+            background: var(--card);
+            line-height: 1.6;
+        }
+
+        .test-warning strong {
+            display: block;
+            margin-bottom: 0.25rem;
+            color: var(--accent);
+            font-size: 0.75rem;
+            letter-spacing: 0.14em;
+        }
+
+        .scenario-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: end;
+            gap: 0.75rem;
+            margin: 1.5rem 0 0.75rem;
+        }
+
+        .scenario-controls label {
+            display: grid;
+            gap: 0.4rem;
+            flex: 1 1 20rem;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        select,
+        button {
+            min-height: 2.8rem;
+            padding: 0.7rem 0.9rem;
+            border: 1px solid var(--text);
+            border-radius: 0;
+            font: inherit;
+        }
+
+        select {
+            width: 100%;
+            background: #fff;
+            color: var(--text);
+        }
+
+        button {
+            background: var(--text);
+            color: var(--background);
+            cursor: pointer;
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        select:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        button:disabled {
+            cursor: wait;
+            opacity: 0.65;
+        }
+
+        .scenario-note,
+        .lab-status {
+            min-height: 1.5rem;
+            color: var(--muted);
+            font-size: 0.82rem;
+            line-height: 1.6;
+        }
+
+        .lab-status[data-state="error"] {
+            color: #8A2921;
+        }
+
+        .lab-status[data-state="success"] {
+            color: #365B3A;
+        }
+
+        .results {
+            margin: 0.75rem 0 1.5rem;
+            padding-left: 1.25rem;
+            font-size: 0.82rem;
+            line-height: 1.7;
+        }
+
+        .results [data-state="error"] {
+            color: #8A2921;
+        }
+
+        .results [data-state="success"] {
+            color: #365B3A;
+        }
+
+        .product-frame {
+            display: block;
+            width: 100%;
+            min-height: 78vh;
+            border: 1px solid var(--divider);
+            background: var(--background);
+            visibility: hidden;
+        }
+
+        .product-frame.is-ready {
+            visibility: visible;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+
+            .scenario-controls button {
+                width: 100%;
+            }
+
+            .product-frame {
+                min-height: 85vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <p class="eyebrow">Perla Vintage / Product</p>
+        <h1>Testing Lab</h1>
+    </header>
+
+    <aside class="test-warning" role="note">
+        <strong>FIXTURE DE PRUEBA</strong>
+        Los escenarios son copias temporales y no comerciales. No modifican el catálogo.
+        La galería de pv-006 se muestra solo para comprobar técnicamente la navegación;
+        sus imágenes no están validadas como una galería comercial del mismo artículo.
+    </aside>
+
+    <main>
+        <div class="scenario-controls">
+            <label for="scenario-select">
+                Escenario
+                <select id="scenario-select" disabled>
+                    <option value="available-complete">Producto completo disponible</option>
+                    <option value="single-photo">Una fotografía</option>
+                    <option value="multiple-photos">Varias fotografías — pv-006, prueba técnica</option>
+                    <option value="sold-out">Producto vendido</option>
+                    <option value="partial-information">Información opcional parcial</option>
+                    <option value="no-optional-information">Sin información opcional</option>
+                </select>
+            </label>
+            <button id="run-all-scenarios" type="button" disabled>
+                Verificar los seis escenarios
+            </button>
+        </div>
+
+        <p class="scenario-note" id="scenario-note"></p>
+        <p class="lab-status" id="lab-status" role="status" aria-live="polite">
+            Cargando la ficha original...
+        </p>
+        <ol class="results" id="scenario-results" aria-label="Resultados de las pruebas"></ol>
+
+        <iframe class="product-frame" id="product-frame"
+                title="Ficha real de producto con fixture de prueba"></iframe>
+    </main>
+
+    <script src="product-fixtures.js"></script>
+</body>
+</html>

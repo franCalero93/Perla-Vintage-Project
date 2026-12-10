@@ -77,6 +77,8 @@
                     </div>
                     <div class="product-gallery-thumbnails" id="product-thumbnails"
                          aria-label="Choose a product photograph"></div>
+                    <p class="visually-hidden" id="product-image-announcement"
+                       role="status" aria-live="polite" aria-atomic="true"></p>
                 </section>
             </div>
 
@@ -88,10 +90,16 @@
                     <p class="product-price" id="product-price"></p>
                     <span class="product-sale-badge" id="product-sale-badge" hidden>Sale</span>
                 </div>
+                <p class="product-availability" id="product-availability" role="status" hidden></p>
                 <p class="product-description" id="product-description" hidden></p>
-                <p class="product-demo-note">Demonstration listing - sample content for layout preview.</p>
 
-                <dl class="product-attributes" id="product-attributes"></dl>
+                <section class="product-vintage-details" id="product-vintage-details"
+                         aria-labelledby="vintage-details-title" hidden>
+                    <h2 id="vintage-details-title">Vintage Details / Condition</h2>
+                    <dl class="product-attributes" id="product-condition"></dl>
+                </section>
+                <dl class="product-attributes" id="product-attributes" hidden></dl>
+                <dl class="product-attributes product-sizes" id="product-sizes" hidden></dl>
 
                 <section class="product-measurements" aria-labelledby="measurements-title">
                     <h2 id="measurements-title">Measurements</h2>
@@ -104,6 +112,7 @@
                 <button class="product-question-trigger" id="product-question-trigger" type="button" hidden>
                     I HAVE A QUESTION
                 </button>
+                <p class="product-demo-note">Demonstration listing - sample content for layout preview.</p>
                 <p class="product-cart-note">Cart and checkout are not connected in this demo.</p>
 
                 <details class="product-shipping">

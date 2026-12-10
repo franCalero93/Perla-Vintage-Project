@@ -21,6 +21,16 @@ menuMovil.querySelectorAll('a').forEach(function(enlace) { /*a viene de los enla
     });
 });
 
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape' && !event.defaultPrevented &&
+        menuMovil.classList.contains('abierto')) {
+        menuMovil.classList.remove('abierto');
+        hamburger.setAttribute('aria-expanded', 'false');
+        hamburger.setAttribute('aria-label', 'Abrir menú');
+        hamburger.focus();
+    }
+});
+
 const shopCategoryPicker = document.getElementById('shop-category-picker');
 
 if (shopCategoryPicker) {

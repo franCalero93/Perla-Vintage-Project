@@ -117,61 +117,12 @@
 
     <!-- NEW ARRIVALS -->
 
-    <section class="new-arrivals">
+    <section class="new-arrivals" hidden>
 
         <p class="section-arrivals">JUST IN</p>
         <h2 class="new-arrivals-title">New Arrivals</h2>
 
-        <!-- Metemos en un div ahora los productos nuevos en forma de grid -->
-
-
-        <div class="products-grid">
-                <!-- Producto1 -->
-                <article class="products">
-                    <div class="product-img">
-                        <a href="#"><img src="img/purses.jpeg" alt="Burgundy handbag with a black purse and accessories" width="1536" height="2048"></a>
-                    </div>
-
-                    <p class="product-arrivals">2000s &middot; Made in Italy</p>
-                    <h3>Purse</h3>
-                    <p class="price-product">$50</p>
-
-                </article>
-
-                <!-- Producto2 -->
-                <article class="products">
-                    <div class="product-img">
-                        <a href="#"><img src="img/shoes.jpeg" alt="Assorted shoes on a table" width="1536" height="2048"> </a>
-                    </div>    
-                    <p class="product-arrivals">1990s &middot; Made in USA</p>
-                    <h3>Shoes</h3>
-                    <p class="price-product">$160</p>
-                    
-                </article>
-
-                <!-- Producto3 -->
-                <article class="products">
-                    <div class="product-img">
-                        <a href="#"><img src="img/bagpark.jpeg" alt="Person holding a burgundy handbag and several garments" width="1070" height="1427"> </a>
-                    </div>    
-                    <p class="product-arrivals">1990s &middot; Made in New York</p>
-                    <h3>Yellow skirt</h3>
-                    <p class="price-product">$75</p>
-                    
-                </article>
-
-                <!-- Producto4  -->
-                <article class="products">
-                    <div class="product-img">
-                        <a href="#"><img src="img/hanger2.jpeg" alt="Assorted garments hanging rack" width="1536" height="2048"> </a>
-                    </div>    
-                    <p class="product-arrivals">1980-1990s &middot; Made in Spain & France</p>
-                    <h3>Sweaters</h3>
-                    <p class="price-product">$80</p>
-                    
-                </article>
-        
-            </div>
+        <div class="products-grid" id="home-featured-products"></div>
 
             <a href="shop.html" class="view-all">View All Pieces</a>
 
@@ -206,12 +157,12 @@
             <i class="fa-brands fa-instagram"></i> PERLA.VINTAGE.NYC </a> <!--La i significa icono -->
     
       <div class="instagram-grid">
-        <a href="https://www.instagram.com/perla.vintage.nyc/?hl=en"><img src="img/Soph2.jpeg" alt="Woman browsing garments on a rack"></a>
-        <a href="https://www.instagram.com/perla.vintage.nyc/?hl=en"><img src="img/hanger.jpeg" alt="Garments hanging on a rack against a white wall"></a>
-        <a href="https://www.instagram.com/perla.vintage.nyc/?hl=en"><img src="https://images.unsplash.com/photo-1557771551-634f8d68b0a5?w=300&h=300&fit=crop" alt="Woman sitting outdoors in a light floral dress"></a>
-        <a href="https://www.instagram.com/perla.vintage.nyc/?hl=en"><img src="https://images.unsplash.com/photo-1494795817488-f572f2a30c87?w=300&h=300&fit=crop" alt="People and clothing racks at an outdoor market"></a>
-        <a href="https://www.instagram.com/perla.vintage.nyc/?hl=en"><img src="https://images.unsplash.com/photo-1634133118079-317c0d007dae?w=300&h=300&fit=crop" alt="Clothing racks behind a white car at an outdoor market"></a>
-        <a href="https://www.instagram.com/perla.vintage.nyc/?hl=en"><img src="img/Logo-Perla.jpeg" alt="Perla Vintage logo"></a>
+        <a href="https://www.instagram.com/perla.vintage.nyc/?hl=en" target="_blank"><img src="img/Soph2.jpeg" alt="Woman browsing garments on a rack"></a>
+        <a href="https://www.instagram.com/perla.vintage.nyc/?hl=en" target="_blank"><img src="img/hanger.jpeg" alt="Garments hanging on a rack against a white wall"></a>
+        <a href="https://www.instagram.com/perla.vintage.nyc/?hl=en" target="_blank"><img src="https://images.unsplash.com/photo-1557771551-634f8d68b0a5?w=300&h=300&fit=crop" alt="Woman sitting outdoors in a light floral dress"></a>
+        <a href="https://www.instagram.com/perla.vintage.nyc/?hl=en" target="_blank"><img src="https://images.unsplash.com/photo-1494795817488-f572f2a30c87?w=300&h=300&fit=crop" alt="People and clothing racks at an outdoor market"></a>
+        <a href="https://www.instagram.com/perla.vintage.nyc/?hl=en" target="_blank"><img src="https://images.unsplash.com/photo-1634133118079-317c0d007dae?w=300&h=300&fit=crop" alt="Clothing racks behind a white car at an outdoor market"></a>
+        <a href="https://www.instagram.com/perla.vintage.nyc/?hl=en" target="_blank"><img src="img/Logo-Perla.jpeg" alt="Perla Vintage logo"></a>
     </div>
     </section>
 
@@ -251,7 +202,7 @@
                 <li><a href="shop.html#tops">Tops</a></li>
                 <li><a href="shop.html#sweaters">Sweaters</a></li>
                 <li><a href="shop.html#dresses">Dresses</a></li>
-                <li><a href="shop.html#jackets-coats">Outwear</a></li>
+                <li><a href="shop.html#jackets-coats">Outerwear</a></li>
                 <li><a href="shop.html#bottoms">Bottoms</a></li>
                 <li><a href="shop.html#shoes">Shoes</a></li>
                 <li><a href="shop.html#accessories">Accessories</a></li>
@@ -277,6 +228,9 @@
     </footer>
 
 
+    <script src="js/product-utils.js"></script>
+    <script src="js/product-data.js"></script>
+    <script src="js/home-featured.js"></script>
     <script src="js/main.js">
 
     </script>    

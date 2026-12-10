@@ -8,10 +8,15 @@
     const productPrice = document.getElementById('product-price');
     const comparePrice = document.getElementById('product-compare-price');
     const saleBadge = document.getElementById('product-sale-badge');
+    const productAvailability = document.getElementById('product-availability');
     const productDescription = document.getElementById('product-description');
     const productAttributes = document.getElementById('product-attributes');
+    const productVintageDetails = document.getElementById('product-vintage-details');
+    const productCondition = document.getElementById('product-condition');
+    const productSizes = document.getElementById('product-sizes');
     const productMeasurements = document.getElementById('product-measurements');
     const pendingMeasurements = document.getElementById('measurements-pending');
+    const measurementsSection = document.querySelector('.product-measurements');
     const productAction = document.getElementById('product-action');
     const questionTrigger = document.getElementById('product-question-trigger');
     const questionDialog = document.getElementById('product-question-dialog');
@@ -43,6 +48,7 @@
     const productGallery = document.querySelector('.product-gallery');
     const mainProductImage = document.getElementById('product-main-image');
     const productThumbnails = document.getElementById('product-thumbnails');
+    const productImageAnnouncement = document.getElementById('product-image-announcement');
     const previousProductPhoto = document.getElementById('product-gallery-previous');
     const nextProductPhoto = document.getElementById('product-gallery-next');
     const relatedProducts = document.getElementById('related-products');
@@ -76,9 +82,13 @@
 
         product.measurements.forEach(function(measurement) {
             const centimeters = measurement && Number(measurement.cm);
+            const inches = measurement && Number(measurement.inches);
+            const hasCentimeters = Number.isFinite(centimeters) && centimeters > 0;
+            const hasInches = Number.isFinite(inches) && inches > 0;
             if (!measurement || typeof measurement.label !== 'string' ||
-                !measurement.label.trim() || !Number.isFinite(centimeters) || centimeters <= 0) {
-                throw new Error('Each measurement must include a label and a positive centimeter value.');
+                !measurement.label.trim() ||
+                (!hasCentimeters && !hasInches)) {
+                throw new Error('Each measurement must include a label and a positive value in inches or centimeters.');
             }
         });
 
@@ -108,32 +118,46 @@
 
     function renderAttributes(product) {
         productAttributes.replaceChildren();
+        productCondition.replaceChildren();
+        productSizes.replaceChildren();
         const fields = [
             ['Brand', product.brand],
-            ['Color', product.color],
             ['Material', product.material],
+            ['Color', product.color],
             ['Era', product.era],
-            ['Made in', product.madeIn],
-            ['Size', product.size],
+            ['Made in', product.madeIn]
+        ];
+        const conditionFields = [
             ['Condition', product.condition],
             ['Condition notes', product.conditionNotes]
         ];
+        const sizeFields = [
+            ['Original size', product.size],
+            ['Modern size equivalent', product.modernSize]
+        ];
 
-        fields.forEach(function(field) {
-            if (typeof field[1] !== 'string' || !field[1].trim()) {
-                return;
-            }
+        function appendFields(container, items) {
+            items.forEach(function(field) {
+                if (typeof field[1] !== 'string' || !field[1].trim()) {
+                    return;
+                }
 
-            const row = document.createElement('div');
-            const label = document.createElement('dt');
-            const value = document.createElement('dd');
-            label.textContent = field[0];
-            value.textContent = field[1];
-            row.append(label, value);
-            productAttributes.append(row);
-        });
+                const row = document.createElement('div');
+                const label = document.createElement('dt');
+                const value = document.createElement('dd');
+                label.textContent = field[0];
+                value.textContent = field[1].trim();
+                row.append(label, value);
+                container.append(row);
+            });
+        }
 
+        appendFields(productAttributes, fields);
+        appendFields(productCondition, conditionFields);
+        appendFields(productSizes, sizeFields);
         productAttributes.hidden = productAttributes.childElementCount === 0;
+        productVintageDetails.hidden = productCondition.childElementCount === 0;
+        productSizes.hidden = productSizes.childElementCount === 0;
     }
 
     function renderMeasurements(measurements) {
@@ -143,23 +167,40 @@
             const row = document.createElement('div');
             const label = document.createElement('dt');
             const value = document.createElement('dd');
-            const cmValue = String(measurement.cm).trim();
-            const inches = (Number(cmValue) / 2.54).toFixed(1);
+            const inchValue = Number(measurement.inches);
+            const centimeterValue = Number(measurement.cm);
+            const hasInches = Number.isFinite(inchValue) && inchValue > 0;
+            const inches = hasInches
+                ? String(inchValue)
+                : (centimeterValue / 2.54).toFixed(1);
+            const centimeters = hasInches
+                ? (inchValue * 2.54).toFixed(1)
+                : String(centimeterValue);
 
             label.textContent = measurement.label;
-            value.textContent = cmValue + ' cm (' + inches + ' in)';
+            value.textContent = hasInches
+                ? inches + ' in | ' + centimeters + ' cm'
+                : centimeters + ' cm (' + inches + ' in)';
             row.append(label, value);
             productMeasurements.append(row);
         });
 
-        pendingMeasurements.hidden = measurements.length > 0;
+        measurementsSection.hidden = measurements.length === 0;
+        pendingMeasurements.hidden = true;
     }
 
-    function showProductImage(index) {
+    function showProductImage(index, announce) {
         currentProductImageIndex = index;
         const image = activePhotos[index];
         mainProductImage.src = image.src;
-        mainProductImage.alt = image.alt || 'Product photograph ' + (index + 1);
+        const imageAlt = typeof image.alt === 'string' && image.alt.trim()
+            ? image.alt.trim()
+            : 'Photo of ' + productName.textContent;
+        mainProductImage.alt = imageAlt;
+        productImageAnnouncement.textContent = announce
+            ? 'Image ' + (index + 1) + ' of ' + activePhotos.length +
+                ' for ' + productName.textContent + ': ' + imageAlt
+            : '';
 
         productThumbnails.querySelectorAll('.product-thumbnail').forEach(
             function(button, buttonIndex) {
@@ -174,7 +215,10 @@
         }
 
         const nextIndex = (currentProductImageIndex + direction + activePhotos.length) % activePhotos.length;
-        showProductImage(nextIndex);
+        if (activePhotos.length < 2) {
+            return;
+        }
+        showProductImage(nextIndex, true);
     }
 
     function renderPhotos(photos) {
@@ -183,40 +227,46 @@
         productThumbnails.replaceChildren();
         productGallery.hidden = photos.length === 0;
         productLayout.classList.toggle('product-layout-no-gallery', photos.length === 0);
+        previousProductPhoto.hidden = photos.length < 2;
+        nextProductPhoto.hidden = photos.length < 2;
 
         photos.forEach(function(image, index) {
             const thumbnail = document.createElement('button');
             const thumbnailImage = document.createElement('img');
             thumbnail.className = 'product-thumbnail';
             thumbnail.type = 'button';
-            thumbnail.setAttribute('aria-label', 'View product photo ' + (index + 1));
+            thumbnail.setAttribute(
+                'aria-label',
+                'View photo ' + (index + 1) + ' of ' + productName.textContent
+            );
             thumbnail.setAttribute('aria-pressed', String(index === 0));
             thumbnailImage.src = image.src;
             thumbnailImage.alt = '';
             thumbnail.append(thumbnailImage);
             thumbnail.addEventListener('click', function() {
-                showProductImage(index);
+                showProductImage(index, true);
             });
             productThumbnails.append(thumbnail);
         });
 
         if (photos.length) {
-            showProductImage(0);
+            showProductImage(0, true);
+        } else {
+            productImageAnnouncement.textContent = '';
         }
     }
 
     function renderAvailability(availability) {
-        const labels = {
-            available: 'ADD TO CART',
-            soldOut: 'SOLD OUT'
-        };
-        productAction.hidden = !availability;
+        const isAvailable = availability === 'available';
+        const isSoldOut = availability === 'soldOut';
+        const hasAvailability = isAvailable || isSoldOut;
 
-        if (availability) {
-            productAction.textContent = labels[availability];
-            productAction.disabled = true;
-            productAction.classList.toggle('product-action-sold-out', availability === 'soldOut');
-        }
+        productAvailability.hidden = !hasAvailability;
+        productAvailability.textContent = isAvailable ? 'Available' : 'Sold Out';
+        productAction.hidden = !hasAvailability;
+        productAction.textContent = 'ADD TO CART';
+        productAction.disabled = !isAvailable;
+        productAction.classList.toggle('product-action-sold-out', isSoldOut);
     }
 
     function clearQuestionErrors() {
@@ -252,13 +302,41 @@
         }
     });
 
+    questionDialog.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            closeQuestionDialog();
+        }
+    });
+
     questionDialog.addEventListener('cancel', function(event) {
         event.preventDefault();
         closeQuestionDialog();
     });
 
+    function isQuestionFieldValid(field) {
+        const value = field.input.value.trim();
+        if (!value) {
+            return false;
+        }
+
+        if (field.input === questionEmail) {
+            const emailInput = document.createElement('input');
+            emailInput.type = 'email';
+            emailInput.value = value;
+            return emailInput.validity.valid;
+        }
+
+        return true;
+    }
+
     questionFields.forEach(function(field) {
         field.input.addEventListener('input', function() {
+            if (field.input.getAttribute('aria-invalid') !== 'true' ||
+                !isQuestionFieldValid(field)) {
+                return;
+            }
+
             field.input.removeAttribute('aria-invalid');
             field.error.textContent = '';
         });
@@ -402,8 +480,11 @@
             return item.id === product.categories[0];
         });
         breadcrumbCategory.textContent = category.label;
-        productDescription.textContent = product.description || '';
-        productDescription.hidden = !product.description;
+        const description = typeof product.description === 'string'
+            ? product.description.trim()
+            : '';
+        productDescription.textContent = description;
+        productDescription.hidden = !description;
         renderPrice(product);
         renderAttributes(product);
         renderMeasurements(product.measurements);
@@ -426,6 +507,24 @@
 
     nextProductPhoto.addEventListener('click', function() {
         showAdjacentProductImage(1);
+    });
+
+    productGallery.addEventListener('keydown', function(event) {
+        const target = event.target;
+        if (productGallery.hidden || activePhotos.length < 2 ||
+            !(target instanceof Element) ||
+            target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])') ||
+            !target.closest('#product-gallery-previous, #product-gallery-next, .product-thumbnail')) {
+            return;
+        }
+
+        if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            showAdjacentProductImage(-1);
+        } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            showAdjacentProductImage(1);
+        }
     });
 
     window.renderProductPage = renderProductPage;

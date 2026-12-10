@@ -4,6 +4,9 @@ window.productCatalog = {
     products: [
         {
             id: 'pv-001',
+            published: false,
+            featuredOnHome: false,
+            publishedAt: null,
             name: 'Burgundy Tote Bag',
             price: 50,
             originalPrice: null,
@@ -31,6 +34,9 @@ window.productCatalog = {
         },
         {
             id: 'pv-002',
+            published: false,
+            featuredOnHome: false,
+            publishedAt: null,
             name: 'Assorted Vintage Shoes',
             price: 85,
             originalPrice: null,
@@ -58,6 +64,9 @@ window.productCatalog = {
         },
         {
             id: 'pv-003',
+            published: false,
+            featuredOnHome: false,
+            publishedAt: null,
             name: 'Printed Short-Sleeve Blouse',
             price: 58,
             originalPrice: null,
@@ -68,22 +77,36 @@ window.productCatalog = {
                 alt: 'Person wearing a short-sleeve blouse with a colorful abstract print',
                 loading: 'lazy'
             },
-            photos: [],
-            description: '',
-            brand: null,
-            color: null,
-            material: null,
-            era: null,
-            madeIn: null,
-            size: null,
-            measurements: [],
-            condition: null,
-            conditionNotes: null,
-            availability: null,
-            relatedProducts: []
+            photos: [
+                {
+                    src: 'img/blusa-satinada-anos90-5-scaled.jpg',
+                    alt: 'Model wearing a white short-sleeve blouse with a colorful abstract print'
+                }
+            ],
+            description: 'A lively vintage blouse with a relaxed, easy drape and a playful abstract print in vivid pink, teal, mustard, and lavender over a soft ivory ground. Finished with a classic button front, open collar, and front patch pockets, it brings an artful 1990s touch to everyday looks.',
+            brand: 'Unbranded',
+            color: 'Ivory with multicolor abstract print',
+            material: 'Lightweight polyester',
+            era: '1990s',
+            madeIn: 'United States',
+            size: 'Vintage 12',
+            modernSize: 'L',
+            measurements: [
+                { label: 'Chest (pit to pit)', inches: 22 },
+                { label: 'Shoulders', inches: 16.5 },
+                { label: 'Sleeve length', inches: 8.5 },
+                { label: 'Length', inches: 25 }
+            ],
+            condition: 'Very good',
+            conditionNotes: 'No visible stains or holes; light signs of wear consistent with age.',
+            availability: 'available',
+            relatedProducts: ['pv-001', 'pv-002']
         },
         {
             id: 'pv-004',
+            published: false,
+            featuredOnHome: false,
+            publishedAt: null,
             name: 'Embroidered Knit Sweater',
             price: 68,
             originalPrice: null,
@@ -110,6 +133,9 @@ window.productCatalog = {
         },
         {
             id: 'pv-005',
+            published: false,
+            featuredOnHome: false,
+            publishedAt: null,
             name: 'Light Floral Dress',
             price: 78,
             originalPrice: null,
@@ -136,6 +162,9 @@ window.productCatalog = {
         },
         {
             id: 'pv-006',
+            published: false,
+            featuredOnHome: false,
+            publishedAt: null,
             name: 'Vintage Jacket Edit',
             price: 95,
             originalPrice: null,
@@ -177,6 +206,9 @@ window.productCatalog = {
         },
         {
             id: 'pv-007',
+            published: false,
+            featuredOnHome: false,
+            publishedAt: null,
             name: 'Vintage Skirt',
             price: 75,
             originalPrice: null,
